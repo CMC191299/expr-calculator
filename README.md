@@ -25,6 +25,10 @@
 gcc calculator.c stack.c -o calculator
 ```
 
+**已验证环境**：Ubuntu 16.04 LTS + gcc 5.4.0（在虚拟机上 clone 后编译通过，无报错无警告）。
+
+理论上 gcc 5.4 及以上都可以，没在更老的版本上试过。
+
 ## 怎么用
 
 ```bash
@@ -46,6 +50,14 @@ gcc calculator.c stack.c -o calculator
 ```
 
 一次只算一条，算完程序就退出。
+
+### 不想手动输入时
+
+在某些终端（如 SSH 工具、部分 IDE 终端）里直接运行 `./calculator` 会出现 `Stopped`，程序被挂起、输入的字符进不去。这是终端的作业控制行为，不是程序出错。改用管道喂输入即可：
+
+```bash
+echo "1+2*3" | ./calculator
+```
 
 ## 支持的语法
 
