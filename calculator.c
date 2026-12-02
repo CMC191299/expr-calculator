@@ -10,11 +10,11 @@ int main()
 
     scanf("%lf", &tnum);
     double result = 0;
-    push(tnum, &s1);
+    push(tnum, &s1); // [1] 0
     while ((scanf("%c%lf",&tsign,&tnum)) == 2)
     {
-        push(tnum, &s1);
-        push_char(tsign, &s2);
+        push(tnum, &s1); // [1,2]  1   [1,2,3]
+        push_char(tsign, &s2);  //"+" 0  "+-" 1
 
     }
     if (judge(&s2, s2.ctop) > judge(&s2, s2.ctop - 1))
@@ -30,14 +30,38 @@ int main()
     }
     else if (judge(&s2, s2.ctop) < judge(&s2, s2.ctop - 1))
     {
+        
         if (s2.sign[s2.ctop - 1] == '*')
             result = s1.num[s1.top - 2] * s1.num[s1.top - 1] + result;
         else
             result = s1.num[s1.top - 2] / s1.num[s1.top - 1] + result;
-        if (s2.sign[s2.ctop - 1] == '+')
+        if (s2.sign[s2.ctop] == '+')
             result = result + s1.num[s1.top];
         else
             result = result - s1.num[s1.top];
+    }
+    else if (judge(&s2, s2.ctop) == judge(&s2, s2.ctop - 1))
+    {
+    
+        if (s2.sign[s2.ctop-1] == '*')
+            result = s1.num[s1.top - 2] * s1.num[s1.top - 1] + result;
+        else if (s2.sign[s2.ctop-1] == '/')
+            result = s1.num[s1.top - 2] / s1.num[s1.top - 1] + result;
+        else if (s2.sign[s2.ctop-1] == '+')
+            result = s1.num[s1.top - 2] + s1.num[s1.top - 1] + result;
+        else if (s2.sign[s2.ctop-1] == '-')
+            result = s1.num[s1.top - 2] -s1.num[s1.top - 1] + result;
+        if (s2.sign[s2.ctop] == '*')
+            result = result * s1.num[s1.top];
+        else if (s2.sign[s2.ctop] == '/')
+            result = result / s1.num[s1.top];
+        else if (s2.sign[s2.ctop] == '+')
+            result = result + s1.num[s1.top];
+        else if (s2.sign[s2.ctop] == '-')
+            result = result - s1.num[s1.top];
+
+
+
     }
     printf("%lf",result);
     return 0;
