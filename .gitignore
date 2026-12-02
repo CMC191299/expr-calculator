@@ -1,0 +1,9 @@
+# 构建产物
+*.exe
+*.o
+cmake-build-*/
+
+# IDE / 工具
+.idea/
+.vscode/
+.workbuddy/
