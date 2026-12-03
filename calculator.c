@@ -5,65 +5,53 @@ int main()
 {
     Stack s1 = {{0}, -1};
     CharStack s2 = {"", -1};
-    double tnum;
+    double tnum = 0;
     char tsign;
 
     scanf("%lf", &tnum);
     double result = 0;
-    push(tnum, &s1); // [1] 0
+    push(tnum, &s1); 
+    double temp;
     while ((scanf("%c%lf",&tsign,&tnum)) == 2)
     {
-        push(tnum, &s1); // [1,2]  1   [1,2,3]
-        push_char(tsign, &s2);  //"+" 0  "+-" 1
-
+        push(tnum, &s1); 
+        push_char(tsign, &s2);  
+        if (judge(&s2,s2.ctop) == 1)
+        {
+            if (s2.sign[s2.ctop] == '*') 
+                temp = pop(&s1) * pop(&s1);
+            else
+            {
+                temp = pop(&s1);
+                if (temp == 0)
+                {
+                    printf("Error: division by zero\n");
+                    return 0;
+                }
+                temp = pop(&s1) / temp;
+            } 
+            pop_char(&s2);
+            push(temp,&s1);           
+        }
     }
-    if (judge(&s2, s2.ctop) > judge(&s2, s2.ctop - 1))
+    int count = s2.ctop;
+    int i = 0;
+    for (i = 0;i <= count;i++)
     {
-        if (s2.sign[s2.ctop] == '*')
-            result = s1.num[s1.top - 1] * s1.num[s1.top] + result;
+        tsign = pop_char(&s2);
+        if (tsign == '+')
+        {
+            tnum = pop(&s1) + pop(&s1);
+            push(tnum,&s1);
+        }
         else
-            result = s1.num[s1.top - 1] / s1.num[s1.top] + result;
-        if (s2.sign[s2.ctop - 1] == '+')
-            result = s1.num[s1.top - 2] + result;
-        else
-            result = s1.num[s1.top - 2] - result;
+        {
+            temp = pop(&s1);
+            temp = pop(&s1) - temp;
+            push(temp,&s1);
+        }
     }
-    else if (judge(&s2, s2.ctop) < judge(&s2, s2.ctop - 1))
-    {
-        
-        if (s2.sign[s2.ctop - 1] == '*')
-            result = s1.num[s1.top - 2] * s1.num[s1.top - 1] + result;
-        else
-            result = s1.num[s1.top - 2] / s1.num[s1.top - 1] + result;
-        if (s2.sign[s2.ctop] == '+')
-            result = result + s1.num[s1.top];
-        else
-            result = result - s1.num[s1.top];
-    }
-    else if (judge(&s2, s2.ctop) == judge(&s2, s2.ctop - 1))
-    {
-    
-        if (s2.sign[s2.ctop-1] == '*')
-            result = s1.num[s1.top - 2] * s1.num[s1.top - 1] + result;
-        else if (s2.sign[s2.ctop-1] == '/')
-            result = s1.num[s1.top - 2] / s1.num[s1.top - 1] + result;
-        else if (s2.sign[s2.ctop-1] == '+')
-            result = s1.num[s1.top - 2] + s1.num[s1.top - 1] + result;
-        else if (s2.sign[s2.ctop-1] == '-')
-            result = s1.num[s1.top - 2] -s1.num[s1.top - 1] + result;
-        if (s2.sign[s2.ctop] == '*')
-            result = result * s1.num[s1.top];
-        else if (s2.sign[s2.ctop] == '/')
-            result = result / s1.num[s1.top];
-        else if (s2.sign[s2.ctop] == '+')
-            result = result + s1.num[s1.top];
-        else if (s2.sign[s2.ctop] == '-')
-            result = result - s1.num[s1.top];
-
-
-
-    }
-    printf("%lf",result);
+    printf("%.10glf",pop(&s1));
     return 0;
 }
 int judge(CharStack *s,int idx)
