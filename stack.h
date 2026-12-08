@@ -12,4 +12,4 @@ void push (double v,Stack *s);
 double pop (Stack *s);
 void push_char (char v,CharStack *s);
 char pop_char (CharStack *s);
-
+char peek(CharStack *s);

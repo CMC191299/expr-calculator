@@ -1,63 +1,62 @@
 #include <stdio.h>
+#include<string.h>
+#include<stdlib.h>
 #include "stack.h"
-int judge(CharStack *s,int idx);
+int judge(char s);
+double cal(double a,char op,double b);
 int main()
 {
     Stack s1 = {{0}, -1};
     CharStack s2 = {"", -1};
-    double tnum = 0;
-    char tsign;
+    char line[100];
+    fgets(line,100,stdin);
+    line[strcspn(line,"\n")] = '\0';
+    char *p_exp = line;
+    char op ;
+    double lf = 0,rh = 0;
+    push(strtod(p_exp,&p_exp),&s1);
+    push_char(*p_exp,&s2);
+    p_exp++;
+    push(strtod(p_exp,&p_exp),&s1);
 
-    scanf("%lf", &tnum);
-    double result = 0;
-    push(tnum, &s1); 
-    double temp;
-    while ((scanf("%c%lf",&tsign,&tnum)) == 2)
+    while (s2.ctop >= 0 && *p_exp != '\0')
     {
-        push(tnum, &s1); 
-        push_char(tsign, &s2);  
-        if (judge(&s2,s2.ctop) == 1)
+        if (judge(peek(&s2)) >= judge(*p_exp))
         {
-            if (s2.sign[s2.ctop] == '*') 
-                temp = pop(&s1) * pop(&s1);
-            else
-            {
-                temp = pop(&s1);
-                if (temp == 0)
-                {
-                    printf("Error: division by zero\n");
-                    return 0;
-                }
-                temp = pop(&s1) / temp;
-            } 
-            pop_char(&s2);
-            push(temp,&s1);           
-        }
-    }
-    int count = s2.ctop;
-    int i = 0;
-    for (i = 0;i <= count;i++)
-    {
-        tsign = pop_char(&s2);
-        if (tsign == '+')
-        {
-            tnum = pop(&s1) + pop(&s1);
-            push(tnum,&s1);
+            rh = pop(&s1);
+            lf = pop(&s1);
+            push(cal(lf, pop_char(&s2), rh), &s1);
+            push_char(*p_exp,&s2);
+            p_exp++;
+            push(strtod(p_exp, &p_exp), &s1);
         }
         else
         {
-            temp = pop(&s1);
-            temp = pop(&s1) - temp;
-            push(temp,&s1);
+            push_char(*p_exp,&s2);
+            p_exp++;
+            rh = strtod(p_exp, &p_exp);
+            lf = pop(&s1);
+            push(cal(lf, pop_char(&s2), rh), &s1);
         }
     }
-    printf("%.10glf",pop(&s1));
+    rh = pop(&s1);
+    lf = pop(&s1);
+    push(cal(lf,pop_char(&s2),rh),&s1);
+
+    printf("%.10g",pop(&s1));
     return 0;
 }
-int judge(CharStack *s,int idx)
+int judge(char s)
 {
-    if (s->sign[idx] == '*' || s->sign[idx] == '/')
+    if (s == '*' || s == '/')
         return 1;
     else
         return 0;
+}
+double cal(double a,char op,double b)
+{
+    if (op == '+') return a + b;
+    if (op == '-') return a - b;
+    if (op == '*') return a * b;
+    return a / b;
 }

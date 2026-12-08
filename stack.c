@@ -29,3 +29,8 @@ char pop_char (CharStack *s)
     s->ctop--;
     return v;
 }
+char peek(CharStack *s)
+{
+    assert(s->ctop > -1);
+    return s->sign[s->ctop];
+}
