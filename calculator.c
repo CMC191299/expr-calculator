@@ -5,6 +5,7 @@
 int judge(char s);
 double cal(double a,char op,double b);
 void reduce(Stack *s1,CharStack *s2);
+void meet(Stack *s1,CharStack* s2,char **p);
 int main()
 {
     Stack s1 = {{0}, -1};
@@ -18,27 +19,35 @@ int main()
     {
         while (!flag)
         {
-            push(strtod(p_exp,&p_exp),&s1);
+            meet(&s1,&s2,&p_exp);
             flag++;
         }
         while (flag && *p_exp != '\0')
         {
-            if (s2.ctop == -1)
+            if (*p_exp == ')')
+            {
+                while (peek(&s2) != '(')
+                    reduce(&s1,&s2);
+                pop_char(&s2);
+                p_exp++;
+                continue;
+            }
+
+            if (s2.ctop == -1 || peek(&s2) == '(' )
             {
                 push_char(*p_exp++,&s2);
                 flag--;
                 continue;
             }
-            while  (judge(peek(&s2)) >= judge(*p_exp))
-            {
+
+
+            while  (s2.ctop != -1 && judge(peek(&s2)) >= judge(*p_exp) && peek(&s2) != '(')
                 reduce(&s1,&s2);
-                push_char(*p_exp++,&s2);
-                push(strtod(p_exp,&p_exp),&s1);
-            }
+
             if (*p_exp != '\0')
             {
                 push_char(*p_exp++, &s2);
-                push(strtod(p_exp, &p_exp), &s1);
+                meet(&s1,&s2,&p_exp);
             }
         }
     }
@@ -57,7 +66,7 @@ int judge(char s)
     if (s == '*' || s == '/')
         return 1;
     else if (s == '(')
-        return -1;
+        return 3;
     else if (s == '\0')
         return 2;
     else
@@ -76,4 +85,10 @@ void reduce(Stack *s1,CharStack *s2)
     double a = pop(s1);
     double b = pop(s1);
     push(cal(b,c,a),s1);
+}
+void meet(Stack *s1,CharStack* s2,char **p)
+{
+    if (**p == '(')
+        push_char(*(*p)++,s2);
+    push(strtod(*p,p),s1);
 }
