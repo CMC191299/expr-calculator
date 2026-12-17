@@ -2,7 +2,7 @@
 #include<assert.h>
 void push (double v,Stack *s)
 {
-    assert(s->top < 10 && "栈满了");
+    assert(s->top < 98 && "filled stack");
     s->top++;
     s->num[s->top] = v;
 
@@ -10,21 +10,21 @@ void push (double v,Stack *s)
 
 double pop (Stack *s)
 {
-    assert(s->top >-1 && "空栈");
+    assert(s->top >-1 && "empty stack");
     double v = s->num[s->top];
     s->top--;
     return v;
 }
 void push_char (char v,CharStack *s)
 {
-    assert(s->ctop < 10 && "栈满了");
+    assert(s->ctop < 98 && "filled stack");
     s->ctop++;
     s->sign[s->ctop] = v;
 
 }
 char pop_char (CharStack *s)
 {
-    assert(s->ctop >-1 && "空栈");
+    assert(s->ctop >-1 && "empty stack");
     char v = s->sign[s->ctop];
     s->ctop--;
     return v;

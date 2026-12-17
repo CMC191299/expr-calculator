@@ -1,11 +1,11 @@
 #pragma once
 #include<assert.h>
 typedef struct {
-    double num[10];
+    double num[99];
     int top;
 } Stack;
 typedef struct {
-    char sign[10];
+    char sign[99];
     int ctop;
 } CharStack;
 void push (double v,Stack *s);
