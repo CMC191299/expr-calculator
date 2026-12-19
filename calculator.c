@@ -15,7 +15,7 @@ int reduce(Stack *s1,CharStack *s2);
 int meet(Stack *s1,CharStack* s2,char **p);
 int main()
 {
-    int err = 0;
+    int err = OK;
     Stack s1 = {{0}, -1};
     CharStack s2 = {"", -1};
     char line[100];
@@ -108,7 +108,7 @@ int main()
                 if (err != OK ) break;
             }
         }
-        if(flag == 0 && *p_exp == '\0')
+        if(err == OK && flag == 0 && *p_exp == '\0')
         {
             err = ERR_NO_NUM;
             break;
@@ -172,7 +172,7 @@ static void report(int err)
 {
     static const char *msg[] = {
     "","empty expression","divisor cannot be zero",
-    "expected a number","missing operator","unclosed'('",
+    "expected a number","missing operator","unclosed '('",
     "extra ')'","parentheses too deep" , "input too long" 
     };
     fprintf(stderr,"Error:%s\n",msg[err]);

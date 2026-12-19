@@ -1,6 +1,6 @@
-cmake_minimum_required(VERSION 4.3)
-project(C C)
+cmake_minimum_required(VERSION 3.10)
 
-set(CMAKE_C_STANDARD 11)
+project(calculator C)
 
-add_executable(C main.c)
+add_executable(calculator calculator.c stack.c)
+
